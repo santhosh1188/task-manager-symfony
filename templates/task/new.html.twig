@@ -2,35 +2,58 @@
 
 {% block body %}
 
-<h2>Create Task</h2>
+<div class="card shadow p-4">
+    <h2 class="mb-4 text-center">Create Task</h2>
 
-{{ form_start(form) }}
+    {{ form_start(form) }}
 
-<div class="mb-3">
-    {{ form_label(form.title) }}
-    {{ form_widget(form.title, {'attr': {'class': 'form-control'}}) }}
-</div>
+    <div class="mb-3">
+        {{ form_label(form.title) }}
+        {{ form_widget(form.title, {'attr': {'class': 'form-control'}}) }}
+    </div>
 
-<div class="mb-3">
-    {{ form_label(form.description) }}
-    {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
-</div>
+    <div class="mb-3">
+        {{ form_label(form.description) }}
+        {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
+    </div>
 
-<div class="mb-3">
+   <div class="mb-3">
     <label class="form-label">Status</label>
 
-    {% for choice in form.status %}
-        <div class="form-check">
-            {{ form_widget(choice, {'attr': {'class': 'form-check-input'}}) }}
-            {{ form_label(choice, null, {'label_attr': {'class': 'form-check-label'}}) }}
-        </div>
-    {% endfor %}
+    <div class="btn-group" role="group">
+        {% for choice in form.status %}
+
+            {{ form_widget(choice, {'attr': {'class': 'btn-check'}}) }}
+
+            {% if choice.vars.label == 'Pending' %}
+                <label class="btn btn-outline-danger"
+                       for="{{ choice.vars.id }}">
+                    {{ choice.vars.label }}
+                </label>
+            {% else %}
+                <label class="btn btn-outline-success"
+                       for="{{ choice.vars.id }}">
+                    {{ choice.vars.label }}
+                </label>
+            {% endif %}
+
+        {% endfor %}
+    </div>
 </div>
 
-<button class="btn btn-success">Save</button>
+    <div class="mb-3">
+        {{ form_label(form.dueDate) }}
+        {{ form_widget(form.dueDate, {'attr': {'class': 'form-control'}}) }}
+    </div>
 
-{{ form_end(form) }}
+    <!-- Buttons Row -->
+    <div class="d-flex justify-content-between mt-4">
+        <a href="{{ path('app_task_index') }}" class="btn btn-secondary">← Back</a>
+        <button class="btn btn-success px-4">Save</button>
+    </div>
 
-<a href="{{ path('app_task_index') }}" class="btn btn-secondary mt-2">Back</a>
+    {{ form_end(form) }}
+
+</div>
 
 {% endblock %}

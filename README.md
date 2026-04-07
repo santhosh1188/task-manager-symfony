@@ -1,7 +1,7 @@
-# 🚀 Task Manager Web Application (Symfony)
+# Task Manager Web Application (Symfony)
 
-A full-stack task management application built using Symfony and PHP, designed to manage daily tasks efficiently.
-
+## Overview
+This project is a task management system built using Symfony that allows users to manage daily tasks efficiently with features like search, filtering, and due date tracking.
 ---
 
 ## 🌟 Features
@@ -25,6 +25,17 @@ A full-stack task management application built using Symfony and PHP, designed t
 - **ORM:** Doctrine
 
 ---
+
+## 📸 Screenshots
+
+### 🏠 Task List
+![Task List](screenshots/taskhome.png)
+
+### ➕ Create Task
+![Create Task](screenshots/create.png)
+
+### ✏️ Edit Task
+![Edit Task](screenshots/edit.png)
 
 ## ⚙️ Installation
 

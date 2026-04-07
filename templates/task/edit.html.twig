@@ -16,28 +16,29 @@
         {{ form_label(form.description) }}
         {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
     </div>
+<div class="mb-3">
+    <label class="form-label">Status</label>
 
-    <div class="mb-3">
-        <label class="form-label">Status</label>
+    <div class="btn-group" role="group">
+        {% for choice in form.status %}
+            
+            {{ form_widget(choice, {'attr': {'class': 'btn-check'}}) }}
 
-        <div>
-            {% for choice in form.status %}
-                <div class="form-check form-check-inline">
-                    {{ form_widget(choice, {'attr': {'class': 'btn-check'}}) }}
+            {% if choice.vars.label == 'Pending' %}
+                <label class="btn btn-outline-danger"
+                       for="{{ choice.vars.id }}">
+                    {{ choice.vars.label }}
+                </label>
+            {% else %}
+                <label class="btn btn-outline-success"
+                       for="{{ choice.vars.id }}">
+                    {{ choice.vars.label }}
+                </label>
+            {% endif %}
 
-                    {% if choice.vars.label == 'Pending' %}
-                        <label class="btn btn-outline-danger">
-                            {{ choice.vars.label }}
-                        </label>
-                    {% else %}
-                        <label class="btn btn-outline-success">
-                            {{ choice.vars.label }}
-                        </label>
-                    {% endif %}
-                </div>
-            {% endfor %}
-        </div>
+        {% endfor %}
     </div>
+</div>
 
     <div class="mb-3">
         {{ form_label(form.dueDate) }}

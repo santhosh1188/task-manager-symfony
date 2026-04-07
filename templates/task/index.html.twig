@@ -27,6 +27,7 @@
 <table class="table table-bordered table-striped">
     <thead class="table-dark">
         <tr>
+        <th>S.No</th>
             <th>Title</th>
             <th>Status</th>
             <th>Due Date</th>
@@ -37,6 +38,7 @@
     <tbody>
     {% for task in tasks %}
         <tr>
+        <td>{{ loop.index }}</td>
             <td>{{ task.title }}</td>
             <td>
                 {% if task.status %}
