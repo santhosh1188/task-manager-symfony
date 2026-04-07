@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+<a href="{{ path('app_task_new') }}" class="btn btn-primary mb-3">Create Task</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for task in tasks %}
+        <tr>
+            <td>{{ task.title }}</td>
+            <td>
+                {% if task.status %}
+                    <span class="badge bg-success">Completed</span>
+                {% else %}
+                    <span class="badge bg-warning">Pending</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ path('app_task_edit', {'id': task.id}) }}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{{ path('app_task_toggle', {'id': task.id}) }}" class="btn btn-sm btn-info">Toggle</a>
+                <a href="{{ path('app_task_delete', {'id': task.id}) }}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="3" class="text-center">No tasks found</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

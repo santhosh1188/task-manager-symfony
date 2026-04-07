@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+<h2>Create Task</h2>
+
+{{ form_start(form) }}
+
+<div class="mb-3">
+    {{ form_label(form.title) }}
+    {{ form_widget(form.title, {'attr': {'class': 'form-control'}}) }}
+</div>
+
+<div class="mb-3">
+    {{ form_label(form.description) }}
+    {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Status</label>
+
+    {% for choice in form.status %}
+        <div class="form-check">
+            {{ form_widget(choice, {'attr': {'class': 'form-check-input'}}) }}
+            {{ form_label(choice, null, {'label_attr': {'class': 'form-check-label'}}) }}
+        </div>
+    {% endfor %}
+</div>
+
+<button class="btn btn-success">Save</button>
+
+{{ form_end(form) }}
+
+<a href="{{ path('app_task_index') }}" class="btn btn-secondary mt-2">Back</a>
+
+{% endblock %}
