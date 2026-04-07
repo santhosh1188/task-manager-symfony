@@ -8,6 +8,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
 
 class TaskType extends AbstractType
 {
@@ -16,6 +17,10 @@ class TaskType extends AbstractType
         $builder
             ->add('title')
             ->add('description', TextareaType::class)
+            ->add('dueDate', DateTimeType::class, [
+                'widget' => 'single_text',
+                'required' => false,
+            ])
             ->add('status', ChoiceType::class, [
                 'choices' => [
                     'Pending' => false,
@@ -24,6 +29,7 @@ class TaskType extends AbstractType
                 'expanded' => true,
                 'multiple' => false,
             ]);
+            
     
     }
 }

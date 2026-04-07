@@ -31,6 +31,22 @@ class Task
         $this->status = false;
     }
 
+
+#[ORM\Column(type: 'datetime', nullable: true)]
+private ?\DateTimeInterface $dueDate = null;
+
+public function getDueDate(): ?\DateTimeInterface
+{
+    return $this->dueDate;
+}
+
+
+public function setDueDate(?\DateTimeInterface $dueDate): self
+{
+    $this->dueDate = $dueDate;
+    return $this;
+}
+
     public function getId(): ?int { return $this->id; }
 
     public function getTitle(): ?string { return $this->title; }
